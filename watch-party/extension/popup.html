@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root {
+      --bg: #c8ea9f;
+      --dot: #86b969;
+      --ink: #1a3827;
+      --ink-muted: #56705d;
+      --input-bg: #f8fcf2;
+      --lime: #e4fa6c;
+      --lime-hover: #ecff85;
+      --sage: #e1f4bd;
+      --sage-hover: #eaf8cc;
+      --leave: #cde8a2;
+      --leave-hover: #d8efaf;
+      --radius: 10px;
+      --shadow: 2px 3px 0 var(--ink);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 312px;
+      margin: 0;
+      padding: 14px 16px 16px;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1.35px, transparent 1.35px);
+      background-size: 16px 16px;
+      color: var(--ink);
+      font: 600 13.5px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 13px;
+      background: var(--input-bg);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      font: 600 14px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif;
+      outline: none;
+      transition: transform 80ms ease, box-shadow 80ms ease;
+    }
+
+    input.mono {
+      font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    input::placeholder {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    input:focus {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 4px 0 var(--ink);
+    }
+
+    /* Hide default number input spinners for a cleaner look */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 10.5px 14px;
+      border-radius: var(--radius);
+      color: var(--ink);
+      font: 700 14.5px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif;
+      cursor: pointer;
+      transition: transform 80ms ease, box-shadow 80ms ease, background 120ms ease, opacity 120ms ease;
+    }
+
+    .btn-primary {
+      background: var(--lime);
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow);
+      margin-top: 2px;
+    }
+
+    .btn-primary:hover {
+      background: var(--lime-hover);
+    }
+
+    .btn-secondary {
+      background: var(--sage);
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-secondary:hover {
+      background: var(--sage-hover);
+    }
+
+    .btn-primary:active,
+    .btn-secondary:active,
+    .chat-toggle:active {
+      transform: translate(1px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .btn-leave {
+      background: var(--leave);
+      border: 1.5px solid #2c4e3a;
+      box-shadow: none;
+    }
+
+    .btn-leave:hover {
+      background: var(--leave-hover);
+    }
+
+    .btn-leave:active {
+      transform: translateY(1px);
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .status-pill {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--ink);
+      color: var(--input-bg);
+      border-radius: 999px;
+      font: 500 12px/1.1 ui-monospace, 'Cascadia Code', Consolas, monospace;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #6c8a77;
+    }
+
+    .status-pill.connected .status-dot {
+      background: var(--lime);
+    }
+
+    .status-pill.connecting .status-dot {
+      background: #ffd166;
+    }
+
+    .status-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-toggle {
+      width: 48px;
+      height: 36px;
+      padding: 0;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: var(--lime);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .chat-toggle:hover {
+      background: var(--lime-hover);
+    }
+
+    .chat-toggle[aria-pressed="false"] {
+      background: var(--leave);
+      box-shadow: 1px 1px 0 var(--ink);
+      transform: translate(1px, 2px);
+    }
+
+    .chat-toggle[aria-pressed="false"]:hover {
+      background: var(--leave-hover);
+    }
+
+    .icon-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--input-bg);
+      border: 1.5px solid var(--ink);
+      display: grid;
+      place-items: center;
+    }
+
+    .chat-toggle[aria-pressed="false"] .icon-badge {
+      opacity: 0.72;
+    }
+
+    .chat-toggle .slash {
+      display: none;
+    }
+
+    .chat-toggle[aria-pressed="false"] .slash {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stack">
+    <div class="field">
+      <label for="name">Your name</label>
+      <input id="name" maxlength="30" placeholder="Guest">
+    </div>
+
+    <div class="field">
+      <label for="server">Server</label>
+      <input id="server" class="mono" value="ws://localhost:8080">
+    </div>
+
+    <div class="field">
+      <label for="secs">Bubble seconds</label>
+      <input id="secs" type="number" min="1" max="60" value="5">
+    </div>
+
+    <button id="create" class="btn-primary">Create room</button>
+
+    <input id="code" placeholder="Room code from a friend">
+
+    <button id="join" class="btn-secondary">Join room</button>
+
+    <button id="leave" class="btn-leave">Leave room</button>
+
+    <div class="footer">
+      <div id="status-pill" class="status-pill">
+        <span class="status-dot"></span>
+        <span id="status" class="status-text">Not in a room</span>
+      </div>
+      <button id="toggle-chat" class="chat-toggle" aria-pressed="true" aria-label="Toggle on-screen chat button"
+        title="Hide on-screen chat button">
+        <span class="icon-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"
+              fill="#1a3827" />
+            <path d="M7.5 9.5h9M7.5 13h6" stroke="#f8fcf2" stroke-width="2" stroke-linecap="round" />
+            <line class="slash" x1="3" y1="21" x2="21" y2="3" stroke="#1a3827" stroke-width="2.6"
+              stroke-linecap="round" />
+            <line class="slash" x1="3" y1="21" x2="21" y2="3" stroke="#f8fcf2" stroke-width="1.2" stroke-linecap="round"
+              opacity="0.9" />
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+
+</html>
