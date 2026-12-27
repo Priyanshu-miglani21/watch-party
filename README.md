@@ -4,6 +4,10 @@
   <p>A lightweight Chrome extension & WebSocket server to watch videos in sync and chat with friends on any third-party site.</p>
 </div>
 
+<div align="center">
+  <img width="342" height="556" alt="image" src="https://github.com/user-attachments/assets/9339d642-7ee3-4c9c-ba2c-6deb30aed511" />
+  <img width="1917" height="860" alt="image" src="https://github.com/user-attachments/assets/f91c6a4a-a90c-40d1-b2cd-3c55fad0f0d3" />
+</div>
 ---
 
 ## Features
